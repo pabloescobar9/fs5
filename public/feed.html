@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Feed</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav>
+  <a href="/feed.html" style="display:flex; align-items:center; gap:10px; color:inherit; text-decoration:none;">
+    <img src="/media/logo.svg" alt="logo" class="logo-img" style="width:36px; height:36px;">
+    <span>Prodigy Social</span>
+  </a>
+  <div>
+    <input id="search" class="search-input" placeholder="Search posts...">
+    <a href="#" onclick="goTrending()">Trending</a>
+    <a href="#" onclick="showNotifs()">🔔<span id="nt" class="badge">0</span></a>
+    <button onclick="logout()">Logout</button>
+    <a href="/profile.html"><img id="profile" src="/media/default.png" alt="profile" class="avatar small"></a>
+  </div>
+</nav>
+<main class="feed">
+  <div class="card create-post">
+    <div class="post-header">
+      <img src="/media/default.png" class="avatar" alt="me">
+      <textarea id="newPost" rows="2" placeholder="What's happening?"></textarea>
+    </div>
+    <div class="post-controls">
+      <label class="file-label">Attach<input id="pick" type="file" accept="image/*,video/*"></label>
+      <input id="tags" class="tags-input" placeholder="Tags (comma separated)">
+      <button onclick="createPost()">Post</button>
+    </div>
+  </div>
+  <div id="feed"></div>
+  <div id="notifs" style="display:none"></div>
+</main>
+<script src="js/app.js"></script>
+</body>
+</html> 

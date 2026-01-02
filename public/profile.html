@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Profile</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav>
+<span>Prodigy Social</span>
+<div>
+<a href="/feed.html">Feed</a>
+<a href="#" onclick="showNotifs()">🔔<span id="nt" class="badge">0</span></a>
+<button onclick="logout()">Logout</button>
+</div>
+</nav>
+<main class="feed">
+  <div class="card profile-card">
+    <div style="display:flex; align-items:center; gap:16px;">
+      <img id="profile-avatar" src="/media/default.png" class="avatar" alt="avatar">
+      <div>
+        <h2 id="profile-name">User</h2>
+        <p id="profile-email" style="color:rgba(44,62,80,0.6)"></p>
+      </div>
+    </div>
+    <div style="margin-top:1rem">
+      <h3>About</h3>
+      <p id="profile-about">This user hasn't added an about yet.</p>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Posts</h3>
+    <div id="profile-posts"></div>
+  </div>
+</main>
+<script src="js/app.js"></script>
+<script>
+async function loadProfile() {
+  try {
+    const me = await json('/api/users/me', null, 'GET');
+    document.getElementById('profile-name').innerText = me.name;
+    document.getElementById('profile-email').innerText = me.email;
+    document.getElementById('profile-avatar').src = me.avatar || '/media/default.png';
+
+    const posts = await json('/api/posts', null, 'GET');
+    // filter posts by current user
+    const my = posts.filter(p => p.author && p.author._id === me._id);
+    document.getElementById('profile-posts').innerHTML = my.map(render).join('') || '<p>No posts yet</p>';
+  } catch (e) {
+    console.error(e);
+  }
+}
+
+if (document.body.contains(document.getElementById('profile-posts'))) loadProfile();
+</script>
+</body>
+</html>
